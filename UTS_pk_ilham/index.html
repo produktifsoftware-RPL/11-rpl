@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#020611">
+    <title>GALAXY STRIKE | Space Combat</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+<div id="game">
+
+    <div id="loading">
+        <div class="loader"></div>
+        <h2>GALAXY STRIKE</h2>
+        <p>INITIALIZING SPACE SYSTEM...</p>
+    </div>
+
+    <div class="hud">
+
+        <div class="stat">
+            <small>SCORE</small>
+            <strong id="score">0000</strong>
+        </div>
+
+        <div class="stat">
+            <small>SECTOR</small>
+            <strong id="level">01</strong>
+        </div>
+
+        <div class="stat">
+            <small>SHIELD</small>
+            <strong id="lives">◆ ◆ ◆</strong>
+        </div>
+
+        <div class="stat">
+            <small>BEST</small>
+            <strong id="best">0000</strong>
+        </div>
+
+    </div>
+
+    <div id="branding">
+        <h1>GALAXY STRIKE</h1>
+        <p>DEEP SPACE DEFENSE SYSTEM</p>
+    </div>
+
+    <div id="levelToast">SECTOR 02</div>
+
+    <div id="controls">
+
+        <button id="left" class="move">◀</button>
+
+        <button id="fire">✦ FIRE</button>
+
+        <button id="right" class="move">▶</button>
+
+        <button id="pause">Ⅱ</button>
+
+    </div>
+
+    <div id="hint">
+        A / D atau ← → BERGERAK &nbsp; • &nbsp; SPACE MENEMBAK &nbsp; • &nbsp; ESC JEDA
+    </div>
+
+    <div id="overlay">
+
+        <div class="panel">
+
+            <div class="panel-icon">✦</div>
+
+            <h2 id="panelTitle">GALAXY STRIKE</h2>
+
+            <p id="panelText">
+                Pertahanan terakhir umat manusia dimulai di sini.
+                Hancurkan asteroid dan bertahanlah di setiap sektor.
+            </p>
+
+            <div class="panel-info">
+                <span>SPACE COMBAT</span>
+                <span>3D EXPERIENCE</span>
+            </div>
+
+            <button id="startBtn" class="main-btn">
+                ▶ MULAI MISI
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

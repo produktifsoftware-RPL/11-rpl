@@ -1,0 +1,384 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+    --cyan: #75edff;
+    --blue: #318dff;
+    --dark: #020611;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--dark);
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    touch-action: none;
+    user-select: none;
+}
+
+#game {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #10234c, #020611 75%);
+}
+
+canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* LOADING */
+
+#loading {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: #020611;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyan);
+    letter-spacing: 3px;
+}
+
+#loading p {
+    font-size: 10px;
+    color: #7799c5;
+}
+
+#loading.hidden {
+    display: none;
+}
+
+.loader {
+    width: 45px;
+    height: 45px;
+    border: 3px solid #173a65;
+    border-top-color: var(--cyan);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* HUD */
+
+.hud {
+    position: absolute;
+    z-index: 3;
+    top: 18px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.stat {
+    min-width: 105px;
+    padding: 10px 15px;
+    border: 1px solid #6dcfff55;
+    border-radius: 10px;
+    background: rgba(7, 20, 45, .82);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 20px #168bff20;
+}
+
+.stat small {
+    display: block;
+    color: #9ec9ed;
+    font: 600 10px Orbitron, sans-serif;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.stat strong {
+    font: 700 18px Orbitron, sans-serif;
+    color: white;
+    text-shadow: 0 0 12px #45baff;
+}
+
+#score {
+    color: #ffe58a;
+}
+
+/* TITLE */
+
+#branding {
+    position: absolute;
+    z-index: 2;
+    top: 105px;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+}
+
+#branding h1 {
+    font: 800 clamp(22px, 4.5vw, 46px) Orbitron, sans-serif;
+    letter-spacing: 5px;
+    color: #d8faff;
+    text-shadow:
+        0 0 12px #4bcfff,
+        0 0 32px #167dff;
+}
+
+#branding p {
+    margin-top: 8px;
+    color: #8abbe0;
+    font: 600 10px Orbitron, sans-serif;
+    letter-spacing: 3px;
+}
+
+/* LEVEL */
+
+#levelToast {
+    position: absolute;
+    z-index: 3;
+    top: 40%;
+    width: 100%;
+    text-align: center;
+    font: 700 25px Orbitron, sans-serif;
+    color: #ffe99b;
+    text-shadow: 0 0 20px #ff9d32;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s;
+}
+
+/* CONTROLS */
+
+#controls {
+    position: absolute;
+    z-index: 4;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+button {
+    font: 700 13px Orbitron, sans-serif;
+    color: white;
+    border: 1px solid #72d9ff88;
+    border-radius: 9px;
+    padding: 13px 18px;
+    background: linear-gradient(135deg, #12559a, #18265c);
+    box-shadow: 0 5px 22px #087bff30;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    touch-action: none;
+    user-select: none;
+}
+
+button:hover {
+    box-shadow: 0 0 24px #159dff66;
+}
+
+button:active {
+    transform: scale(.94);
+}
+
+.move {
+    min-width: 60px;
+    font-size: 21px;
+}
+
+#fire {
+    background: linear-gradient(135deg, #a94a16, #6d1d43);
+    border-color: #ffb36c;
+    min-width: 100px;
+}
+
+#pause {
+    min-width: 55px;
+}
+
+/* HINT */
+
+#hint {
+    position: absolute;
+    z-index: 2;
+    bottom: 85px;
+    width: 100%;
+    text-align: center;
+    color: #a9c9e6;
+    font-size: 13px;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+
+/* OVERLAY */
+
+#overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(1, 5, 16, .76);
+    backdrop-filter: blur(10px);
+}
+
+#overlay.hidden {
+    display: none;
+}
+
+.panel {
+    width: min(440px, 100%);
+    padding: 35px 25px;
+    text-align: center;
+    border: 1px solid #67d9ff88;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #102b53, #040a1d);
+    box-shadow: 0 0 70px #087dff35;
+    animation: panelIn .4s ease;
+}
+
+@keyframes panelIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.panel-icon {
+    color: #75edff;
+    font-size: 35px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px #168dff;
+}
+
+.panel h2 {
+    font: 800 25px Orbitron, sans-serif;
+    color: #bff8ff;
+    text-shadow: 0 0 18px #2eafff;
+    margin-bottom: 15px;
+}
+
+.panel p {
+    font-size: 17px;
+    line-height: 1.5;
+    color: #d3e8ff;
+    margin-bottom: 22px;
+}
+
+.panel-info {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 22px;
+    font: 600 9px Orbitron, sans-serif;
+    color: #75caff;
+}
+
+.main-btn {
+    padding: 15px 25px;
+    width: 100%;
+    background: linear-gradient(90deg, #087fda, #6346d9);
+    border: 0;
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+
+    .hud {
+        top: 8px;
+        left: 7px;
+        right: 7px;
+        gap: 5px;
+    }
+
+    .stat {
+        min-width: 0;
+        flex: 1;
+        padding: 8px 6px;
+    }
+
+    .stat small {
+        font-size: 8px;
+    }
+
+    .stat strong {
+        font-size: 12px;
+    }
+
+    #branding {
+        top: 100px;
+    }
+
+    #branding h1 {
+        letter-spacing: 3px;
+    }
+
+    #branding p {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    #controls {
+        bottom: 14px;
+        gap: 7px;
+    }
+
+    button {
+        padding: 12px 10px;
+        font-size: 10px;
+    }
+
+    .move {
+        min-width: 48px;
+        font-size: 19px;
+    }
+
+    #fire {
+        min-width: 85px;
+    }
+
+    #pause {
+        min-width: 45px;
+    }
+
+    #hint {
+        bottom: 73px;
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .panel {
+        padding: 28px 20px;
+    }
+
+    .panel h2 {
+        font-size: 20px;
+    }
+}
